@@ -28,9 +28,16 @@
   h1 { margin: 14px 0 2px; font-size: 30px; letter-spacing: 1px; color: var(--gold); }
   .day { color: var(--muted); font-weight: 700; margin: 0 0 6px; letter-spacing: 1px; }
   .type { font-size: 24px; font-weight: 800; margin: 0 0 18px; }
-  .blocks { background: var(--row); border-radius: 18px; padding: 16px 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-            max-width: 380px; margin: 0 auto 18px; }
-  .block { width: 38px; height: 38px; border-radius: 9px; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.22), inset 0 4px 0 rgba(255, 255, 255, 0.25); }
+  /* PASSO 322: the sealed tubes, like the game's FRIEND'S RESULT (a glass tube, 4 blocks of its color, a cork) */
+  .blocks { background: var(--row); border-radius: 18px; padding: 22px 12px 16px; display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 18px 9px; max-width: 420px; margin: 0 auto 18px; }
+  .tube { position: relative; width: 44px; padding: 14px 4px 4px; display: flex; flex-direction: column; gap: 3px;
+          border: 3px solid rgba(255, 255, 255, 0.55); border-top: none; border-radius: 4px 4px 18px 18px;
+          background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.12)); }
+  .cork { position: absolute; top: -9px; left: 3px; right: 3px; height: 17px; border-radius: 5px;
+          background: linear-gradient(#E3B07A, #B07A45); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2); }
+  .block { height: 26px; border-radius: 6px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22), inset 0 3px 0 rgba(255, 255, 255, 0.28); }
+  .block:last-child { border-radius: 6px 6px 13px 13px; }
   .stats { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
   .stats b { color: var(--gold); }
   .ask { color: var(--muted); font-size: 19px; margin: 0 0 22px; }
@@ -85,11 +92,20 @@
     document.getElementById("day").textContent = "DAILY CHALLENGE · " + MONTHS[month - 1].toUpperCase() + " " + day + ", " + year;
     document.getElementById("type").textContent = TYPES[type] + " ✅";
     var box = document.getElementById("blocks");
+    // one sealed tube per color, in the order they were sealed (PASSO 322: tubes, like in the game)
     colors.slice(0, 30).forEach(function (c) {
-      var b = document.createElement("div");
-      b.className = "block";
-      b.style.background = "#" + COLORS[parseInt(c, 10)];
-      box.appendChild(b);
+      var tube = document.createElement("div");
+      tube.className = "tube";
+      var cork = document.createElement("div");
+      cork.className = "cork";
+      tube.appendChild(cork);
+      for (var i = 0; i < 4; i++) {
+        var b = document.createElement("div");
+        b.className = "block";
+        b.style.background = "#" + COLORS[parseInt(c, 10)];
+        tube.appendChild(b);
+      }
+      box.appendChild(tube);
     });
     if (colors.length === 0) box.style.display = "none";
     var clock = Math.floor(secs / 60) + ":" + ("0" + (secs % 60)).slice(-2);
